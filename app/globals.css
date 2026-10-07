@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #0C0B0A;
+    --surface-base: #141311;
+    --paper-base: #F6F3EC;
+    --accent-base: #E05A38;
+    --hairline: rgba(246, 243, 236, 0.08);
+  }
+
+  html {
+    background-color: var(--bg-base);
+    color: var(--paper-base);
+    font-family: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto !important; /* Lenis handles smooth scrolling */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--paper-base);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  ::selection {
+    background-color: #E05A38;
+    color: #0C0B0A;
+  }
+
+  /* Lenis smooth scrolling support */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Custom minimalist scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0C0B0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #252421;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E05A38;
+  }
+}
+
+@layer utilities {
+  /* Fluid oversized typography */
+  .fluid-hero {
+    font-size: clamp(2.8rem, 7.5vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .fluid-display-1 {
+    font-size: clamp(2.2rem, 5.5vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .fluid-display-2 {
+    font-size: clamp(1.8rem, 3.8vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .fluid-lead {
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    line-height: 1.5;
+  }
+
+  /* Architectural hairline border utilities */
+  .hairline-b {
+    border-bottom: 1px solid rgba(246, 243, 236, 0.08);
+  }
+
+  .hairline-t {
+    border-top: 1px solid rgba(246, 243, 236, 0.08);
+  }
+
+  .hairline-r {
+    border-right: 1px solid rgba(246, 243, 236, 0.08);
+  }
+
+  .hairline-l {
+    border-left: 1px solid rgba(246, 243, 236, 0.08);
+  }
+
+  .hairline-all {
+    border: 1px solid rgba(246, 243, 236, 0.08);
+  }
+
+  /* Subtle dark vignette */
+  .radial-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(224, 90, 56, 0.06) 0%, transparent 60%);
+  }
+
+  /* Noise grain mask */
+  .noise-bg {
+    background-image: radial-gradient(rgba(246, 243, 236, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
